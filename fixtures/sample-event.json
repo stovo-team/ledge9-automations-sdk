@@ -1,0 +1,10 @@
+{
+  "event_id": "evt-sample-001",
+  "source": "messenger",
+  "event_type": "message.received",
+  "payload": {
+    "chat_id": "chat-client-101",
+    "sender_name": "Alex",
+    "text": "Hi, what are your opening hours?"
+  }
+}

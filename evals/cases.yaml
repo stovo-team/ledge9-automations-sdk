@@ -1,0 +1,10 @@
+schema_version: v1
+cases:
+  - id: faq_hours
+    fixture: fixtures/sample-event.json
+    expect:
+      proposed_actions:
+        - capability: messenger:send
+          risk_level: medium
+          target: chat-client-101
+          idempotency_key: "reply:evt-sample-001"

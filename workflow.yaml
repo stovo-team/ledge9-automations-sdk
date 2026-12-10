@@ -1,0 +1,20 @@
+schema_version: v1
+steps:
+  - id: lookup_knowledge
+    kind: knowledge.answer
+    inputs:
+      query: "{{ trigger.payload.text }}"
+  - id: draft_reply
+    kind: llm.draft
+    prompt: prompts/reply.opf.md
+    inputs:
+      customer_message: "{{ trigger.payload.text }}"
+      grounded_context: "{{ steps.lookup_knowledge.answer }}"
+  - id: propose_reply
+    kind: action.propose
+    capability: messenger:send
+    risk_level: medium
+    inputs:
+      target: "{{ trigger.payload.chat_id }}"
+      text: "{{ steps.draft_reply.output.reply_text }}"
+      idempotency_key: "reply:{{ trigger.event_id }}"

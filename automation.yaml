@@ -1,0 +1,23 @@
+schema_version: v1
+id: example.client-faq-reply
+version: "0.1.0"
+name: Client FAQ & Booking Reply
+description: Drafts a grounded reply to an incoming client message using Ledge9 workspace knowledge.
+triggers:
+  - kind: connector.event
+    source: messenger
+    event_type: message.received
+required_capabilities:
+  - knowledge:read
+  - messenger:send
+outbound_policy:
+  default_approval_mode: human_approval
+  allow_auto_for_high_risk: false
+  approval_ttl_seconds: 86400
+  rate_limit:
+    max_per_window: 20
+    window_seconds: 3600
+  quiet_hours:
+    start_hour: 22
+    end_hour: 8
+    timezone: Asia/Bishkek
