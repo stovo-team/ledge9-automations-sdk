@@ -9,3 +9,4 @@ This repository is the template for authoring **Ledge9 Automations**.
 3. **Prompts use Open Prompt Format**: Keep all prompts in `prompts/*.opf.md` (`format: opf/0.2` or `opf/0.3`).
 4. **User-connected credentials only**: Never hardcode tokens or env secrets in automation packages; capabilities bind to user-connected accounts at install time.
 5. **Always include fixtures & evals**: Every automation must include synthetic fixtures in `fixtures/` and assertions in `evals/cases.yaml`.
+6. **Run the package validator**: Before completing a package, run `python3 validate_automation_package.py <package-directory>` and resolve every reported error.
